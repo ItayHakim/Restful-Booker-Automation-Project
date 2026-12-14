@@ -107,6 +107,21 @@ $env:BOOKER_PASSWORD = "password123"
 npm test
 ```
 
+## GitHub Actions
+
+The [API Tests workflow](.github/workflows/api-tests.yml) runs on pushes and pull
+requests targeting `main` or `master`. It can also be started manually from the
+repository's Actions tab. The workflow uses Node.js 24, installs dependencies
+with `npm ci`, checks TypeScript types, and runs the Jest tests against the
+public Restful Booker API.
+
+After a test run, download the `allure-report` or `allure-results` artifact from
+the workflow run. Artifacts are retained for 30 days and are uploaded even when
+tests fail. To view the HTML report, extract the `allure-report` artifact into
+the project's `allure-report/` directory and run `npm run allure:open` after
+installing the dependencies. Like local tests, CI can fail if the shared demo
+API is unavailable or resets during a run.
+
 ## Main Code Components
 
 ### Tests
